@@ -1,0 +1,27 @@
+{% extends 'sudoku/base.html' %}
+{% load static %}
+
+{% block title %}Daily Challenge - Sudoku Master{% endblock %}
+
+{% block content %}
+<div class="card daily-header-card animated-entrance" style="animation-delay: 0.1s;">
+    <h1>Daily Challenge</h1>
+    <p>One new puzzle every day. Complete today’s challenge to build your streak and earn rewards.</p>
+</div>
+
+<div class="daily-content-wrapper">
+    <div class="challenge-card animated-entrance" style="animation-delay: 0.3s;">
+        <div class="challenge-icon">🌟</div>
+        <h2>{{ challenge.title }}</h2>
+        <div class="challenge-details">
+            <p><strong>Date:</strong> {{ challenge.date }}</p>
+            <p><strong>Difficulty:</strong> <span class="difficulty-badge difficulty-{{ challenge.difficulty }}">{{ challenge.get_difficulty_display }}</span></p>
+        </div>
+        <p class="challenge-desc">This puzzle is designed to help you improve your reasoning by solving a fresh, timed Sudoku every day.</p>
+        <form method="post" action="{% url 'daily_challenge' %}">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-primary challenge-play-btn">Start Today’s Challenge</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

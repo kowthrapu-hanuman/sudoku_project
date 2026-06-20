@@ -1,0 +1,136 @@
+{% extends 'sudoku/base.html' %}
+{% load static %}
+
+{% block title %}Statistics - Sudoku Master{% endblock %}
+
+{% block content %}
+<div class="card statistics-page">
+    <div class="statistics-header">
+        <div>
+            <h1>Your Statistics</h1>
+            <p>Track your progress, best times, and puzzle history.</p>
+        </div>
+        <a href="{% url 'home' %}" class="btn btn-primary">Play More</a>
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat-box">
+            <span class="stat-value">{{ summary_stats.games_played }}</span>
+            <span class="stat-label">Games Played</span>
+        </div>
+        <div class="stat-box">
+            <span class="stat-value">{{ summary_stats.games_completed }}</span>
+            <span class="stat-label">Completed</span>
+        </div>
+        <div class="stat-box">
+            <span class="stat-value">{{ profile.win_rate }}%</span>
+            <span class="stat-label">Win Rate</span>
+        </div>
+        <div class="stat-box">
+            <span class="stat-value">{{ summary_stats.best_score }}</span>
+            <span class="stat-label">Best Score</span>
+        </div>
+    </div>
+
+    <div class="stats-grid statistics-secondary-grid">
+        <div class="stat-box">
+            <span class="stat-value">{{ summary_stats.average_time }}s</span>
+            <span class="stat-label">Average Win Time</span>
+        </div>
+        <div class="stat-box">
+            <span class="stat-value">{{ profile.total_time_played }}s</span>
+            <span class="stat-label">Total Win Time</span>
+        </div>
+        <div class="stat-box">
+            <span class="stat-value">{{ summary_stats.total_hints }}</span>
+            <span class="stat-label">Hints Used</span>
+        </div>
+        <div class="stat-box">
+            <span class="stat-value">{{ summary_stats.games_in_progress }}</span>
+            <span class="stat-label">In Progress</span>
+        </div>
+    </div>
+
+    <h2>Best Times</h2>
+    <div class="stats-grid">
+        <div class="stat-box">
+            <span class="stat-value">{{ profile.best_time_easy|default:"--" }}{% if profile.best_time_easy %}s{% endif %}</span>
+            <span class="stat-label">Easy</span>
+        </div>
+        <div class="stat-box">
+            <span class="stat-value">{{ profile.best_time_medium|default:"--" }}{% if profile.best_time_medium %}s{% endif %}</span>
+            <span class="stat-label">Medium</span>
+        </div>
+        <div class="stat-box">
+            <span class="stat-value">{{ profile.best_time_hard|default:"--" }}{% if profile.best_time_hard %}s{% endif %}</span>
+            <span class="stat-label">Hard</span>
+        </div>
+        <div class="stat-box">
+            <span class="stat-value">{{ profile.best_time_expert|default:"--" }}{% if profile.best_time_expert %}s{% endif %}</span>
+            <span class="stat-label">Expert</span>
+        </div>
+    </div>
+
+    <h2>Difficulty Breakdown</h2>
+    <div class="difficulty-stat-list">
+        {% for stat in difficulty_stats %}
+        <div class="difficulty-stat-row">
+            <div class="difficulty-stat-heading">
+                <span class="difficulty-badge difficulty-{{ stat.value }}">{{ stat.label }}</span>
+                <span>{{ stat.completed }}/{{ stat.played }} completed</span>
+            </div>
+            <div class="difficulty-progress" aria-label="{{ stat.label }} win rate {{ stat.win_rate }}%">
+                <span style="width: {{ stat.win_rate }}%"></span>
+            </div>
+            <div class="difficulty-stat-meta">
+                <span>Win rate: {{ stat.win_rate }}%</span>
+                <span>Best: {% if stat.best_time %}{{ stat.best_time }}s{% else %}--{% endif %}</span>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <h2>Achievements</h2>
+    {% if achievements %}
+        <div class="achievement-grid">
+            {% for achievement in achievements %}
+            <div class="achievement-card completed">
+                <span class="achievement-icon">{{ achievement.icon }}</span>
+                <div>
+                    <strong>{{ achievement.title }}</strong>
+                    <p>{{ achievement.description }}</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p>You have not unlocked any achievements yet. Complete the tutorial, win your first game, and earn badges as you improve.</p>
+    {% endif %}
+
+    <h2>Recent Games</h2>
+    <table class="leaderboard-table">
+        <thead>
+            <tr>
+                <th>Difficulty</th>
+                <th>Status</th>
+                <th>Time</th>
+                <th>Hints</th>
+                <th>Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for game in recent_games %}
+            <tr>
+                <td><span class="difficulty-badge difficulty-{{ game.difficulty }}">{{ game.get_difficulty_display }}</span></td>
+                <td>{{ game.get_status_display }}</td>
+                <td>{{ game.time_taken }}s</td>
+                <td>{{ game.hints_used }}</td>
+                <td>{{ game.created_at|date:"M d, Y" }}</td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="5" class="text-center">No games yet.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends 'sudoku/base.html' %}
+
+{% block title %}{{ lesson.title }} - Sudoku Master{% endblock %}
+
+{% block content %}
+<section class="lesson-page">
+    <a href="{% url 'learning_path' %}" class="lesson-back-link">Back to learning path</a>
+
+    <div class="lesson-hero">
+        <span class="learn-eyebrow">{{ lesson.level }}</span>
+        <h1>{{ lesson.title }}</h1>
+        <p>{{ lesson.intro }}</p>
+    </div>
+
+    <div class="lesson-content-grid">
+        <article class="lesson-panel">
+            <h2>What to do</h2>
+            <ol class="lesson-action-list">
+                {% for step in lesson.steps %}
+                <li>{{ step }}</li>
+                {% endfor %}
+            </ol>
+        </article>
+
+        <aside class="lesson-panel lesson-tips-panel">
+            <h2>Helpful tips</h2>
+            <ul class="lesson-tip-list">
+                {% for tip in lesson.tips %}
+                <li>{{ tip }}</li>
+                {% endfor %}
+            </ul>
+
+            <form method="post" action="{% url 'new_game' %}" class="lesson-practice-form">
+                {% csrf_token %}
+                <input type="hidden" name="difficulty" value="{{ lesson.practice_difficulty }}">
+                <button type="submit" class="btn btn-primary">{{ lesson.practice_label }}</button>
+            </form>
+        </aside>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends 'sudoku/base.html' %}
+{% load static %}
+
+{% block title %}Custom Puzzle - Sudoku Master{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>Create a Custom Puzzle</h1>
+    <p>Build your own Sudoku and share it with friends. Enter the full 9×9 grid as a continuous string of digits, using 0 for empty cells.</p>
+</div>
+
+<div class="card">
+    <form method="post" novalidate>
+        {% csrf_token %}
+        <div class="form-group">
+            <label for="id_title">Title</label>
+            {{ form.title }}
+        </div>
+        <div class="form-group">
+            <label for="id_difficulty">Difficulty</label>
+            {{ form.difficulty }}
+        </div>
+        <div class="form-group">
+            <label for="id_grid">Grid</label>
+            {{ form.grid }}
+            <small class="form-text">Use 81 digits, where 0 means empty. Example: 530070000600195000...</small>
+        </div>
+        <button type="submit" class="btn btn-primary">Create Puzzle</button>
+    </form>
+</div>
+
+{% if result %}
+<div class="card">
+    <h2>Custom Puzzle Created</h2>
+    <p>Share this link to let others play your design:</p>
+    <div class="share-link">{{ request.build_absolute_uri(result.share_url) }}</div>
+</div>
+{% endif %}
+{% endblock %}

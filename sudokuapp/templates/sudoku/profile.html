@@ -1,0 +1,75 @@
+{% extends 'sudoku/base.html' %}
+{% load static %}
+
+{% block title %}Profile - Sudoku Master{% endblock %}
+
+{% block content %}
+<div class="profile-wrapper">
+    <div class="profile-header-card">
+        <div class="profile-avatar-display">
+            <img src="{{ user.profile.avatar_url }}" alt="Profile">
+        </div>
+        <h1 class="profile-username">{{ user.username }}</h1>
+        <span class="profile-level-badge">Level {{ profile.level }}</span>
+    </div>
+
+    <a href="{% url 'password_change' %}" class="btn-primary-large btn-link">
+        Change Password
+    </a>
+
+    <form method="post" enctype="multipart/form-data" class="profile-form">
+        {% csrf_token %}
+
+        <div class="avatar-section-card">
+            <h3 class="section-title">Choose Avatar</h3>
+
+            <div class="sub-section">
+                <span class="sub-title">Preset Avatars</span>
+                <div class="avatar-grid">
+                    {% for avatar_name in preset_avatars %}
+                    <label class="avatar-option">
+                        <input type="radio" name="avatar" value="{{ avatar_name }}" {% if profile.avatar == avatar_name %}checked{% endif %}>
+                        <img src="{% static 'sudoku/images/'|add:avatar_name %}" alt="{{ avatar_name }}">
+                    </label>
+                    {% endfor %}
+                </div>
+            </div>
+
+            {% if user_avatars %}
+            <div class="sub-section">
+                <span class="sub-title">Your Uploaded Avatars</span>
+                <div class="avatar-grid">
+                    {% for user_avatar in user_avatars %}
+                    <label class="avatar-option">
+                        <input type="radio" name="avatar" value="{{ user_avatar.image.name }}" {% if profile.avatar == user_avatar.image.name %}checked{% endif %}>
+                        <img src="{{ user_avatar.media_url }}" alt="Uploaded Avatar">
+                    </label>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endif %}
+
+            <div class="sub-section">
+                <span class="sub-title">Upload New Avatar</span>
+                <div class="custom-avatar-section">
+                    <label for="id_custom_avatar" class="custom-avatar-upload-label">
+                        <span class="upload-icon">📤</span>
+                        <span class="upload-text">Click to upload or drag & drop</span>
+                        <span class="upload-hint">PNG, JPG, GIF (Max 5MB)</span>
+                    </label>
+                    <input type="file" id="id_custom_avatar" name="custom_avatar" class="custom-avatar-input" accept="image/*">
+                </div>
+            </div>
+
+            <button type="submit" class="btn-primary-large" style="margin-top: 10px;">
+                Save Changes
+            </button>
+        </div>
+    </form>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+{% load static %}
+<script src="{% static 'sudoku/js/avatar-upload.js' %}"></script>
+{% endblock %}

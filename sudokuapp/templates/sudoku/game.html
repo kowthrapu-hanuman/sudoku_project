@@ -1,0 +1,162 @@
+{% extends 'sudoku/base.html' %}
+{% load static %}
+
+{% block title %}Game - Sudoku Master{% endblock %}
+
+{% block content %}
+<div class="game-container" data-game-id="{{ game.id }}">
+
+    <!-- TOP GAME BAR -->
+    <div class="game-card">
+        <div class="game-header">
+            <div class="game-title-block">
+                <h2 class="game-difficulty">{{ game.get_difficulty_display }}</h2>
+                <p class="game-label">Sudoku</p>
+            </div>
+            
+            <div class="game-stats">
+                <div class="stat-box">
+                    <span class="stat-emoji">⏱️</span>
+                    <span class="stat-value" id="timer">00:00</span>
+                </div>
+                
+                <div class="stat-box">
+                    <span class="stat-emoji">💡</span>
+                    <span class="stat-value"><span id="hintsCount">{{ game.hints_used }}</span>/{% if hints_remaining is None %}∞{% else %}{{ hints_remaining }}{% endif %}</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- BOARD -->
+        <div class="board-container">
+            <div class="board-wrapper">
+                <div class="sudoku-board" id="sudokuBoard"></div>
+                <div id="pauseOverlay" class="pause-overlay hidden">
+                    <span class="pause-text">Paused</span>
+                </div>
+            </div>
+            
+            <div class="mistakes-container">
+                <span class="mistakes-text">Mistakes</span>
+                <div class="mistakes-dots" id="mistakesDots"></div>
+            </div>
+        </div>
+        
+        <!-- CONTROLS -->
+        <div class="game-controls">
+            <div class="quick-actions">
+                <button id="toggleNotesBtn" class="control-btn" title="Notes Mode">
+                    <span class="btn-emoji">✏️</span>
+                </button>
+                
+                <button id="hintBtn" class="control-btn" title="Hint">
+                    <span class="btn-emoji">💡</span>
+                </button>
+                
+                <button id="pauseBtn" class="control-btn" title="Pause">
+                    <span class="btn-emoji">⏸️</span>
+                </button>
+                
+                <button id="resumeBtn" class="control-btn hidden" title="Resume">
+                    <span class="btn-emoji">▶️</span>
+                </button>
+                
+                <button id="undoBtn" class="control-btn" title="Undo">
+                    <span class="btn-emoji">↶</span>
+                </button>
+                
+                <button id="redoBtn" class="control-btn" title="Redo">
+                    <span class="btn-emoji">↷</span>
+                </button>
+            </div>
+            
+            <div class="number-pad" id="numberPad"></div>
+            
+            <div class="bottom-actions">
+                <button id="resetBtn" class="secondary-btn" title="Reset Board">
+                    Reset
+                </button>
+                
+                <button id="validateBtn" class="primary-btn" title="Check Solution">
+                    ✓ Check
+                </button>
+                
+                <form action="{% url 'abandon_game' game.id %}"
+                      method="post"
+                      class="quit-form"
+                      onsubmit="window.confirmFormSubmit(event, 'Are you sure you want to quit this game?')">
+                    {% csrf_token %}
+                    <button type="submit" class="danger-btn" title="Quit">
+                        🚪 Quit
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Win Modal -->
+    <div id="winModal" class="modal hidden">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <span class="win-emoji">🎉</span>
+            <h2>Congratulations!</h2>
+            <p>You solved the puzzle in <span id="finalTime"></span>!</p>
+            <p>Hints used: <span id="finalHints"></span></p>
+            
+            <div class="modal-buttons">
+                <a href="{% url 'home' %}" class="secondary-btn">Back to Home</a>
+                <form method="post" action="{% url 'new_game' %}" class="modal-form">
+                    {% csrf_token %}
+                    <input type="hidden" name="difficulty" value="{{ game.difficulty }}">
+                    <button type="submit" class="primary-btn">Play Again</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Error Modal -->
+    <div id="errorModal" class="modal hidden">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <span class="error-emoji">❌</span>
+            <h2>Not quite right</h2>
+            <p>There are some errors in your solution. Keep trying!</p>
+            <button class="primary-btn close-modal">Continue</button>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    window.SUDOKU_DATA = {
+        gameId: {{ game.id }},
+        initialGrid: {{ initial_grid_json|safe }},
+        currentGrid: {{ current_grid_json|safe }},
+        timeTaken: {{ game.time_taken }},
+        csrfToken: '{{ csrf_token }}',
+        gridSize: {{ grid_size }},
+        boxRows: {{ box_rows }},
+        boxCols: {{ box_cols }},
+    };
+</script>
+<script src="{% static 'sudoku/js/validation.js' %}"></script>
+<script src="{% static 'sudoku/js/timer.js' %}"></script>
+<script src="{% static 'sudoku/js/hints.js' %}"></script>
+<script src="{% static 'sudoku/js/game.js' %}"></script>
+
+<script>
+// Update mistakes with dots
+const mistakesDotsContainer = document.getElementById('mistakesDots');
+const mistakesCount = document.getElementById('hintsCount')?.parentElement; // Fallback
+function updateMistakesDots(mistakes) {
+    mistakesDotsContainer.innerHTML = '';
+    for (let i = 0; i < 3; i++) {
+        const dot = document.createElement('div');
+        dot.className = 'mistake-dot ' + (i < mistakes ? 'filled' : '');
+        mistakesDotsContainer.appendChild(dot);
+    }
+}
+updateMistakesDots(0);
+</script>
+{% endblock %}

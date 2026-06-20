@@ -1,0 +1,145 @@
+{% extends 'sudoku/base.html' %}
+{% load static %}
+
+{% block title %}Learning Path - Sudoku Master{% endblock %}
+
+{% block content %}
+<section class="learn-page">
+    <div class="learn-hero">
+        <div class="learn-hero-copy">
+            <span class="learn-eyebrow">Sudoku learning path</span>
+            <h1>Learn Sudoku one clear step at a time.</h1>
+            <p>Start with the rules, practice easy boards, then build up to real solving techniques. No rushing, no confusing clutter.</p>
+            <div class="learn-hero-actions">
+                <a href="{% url 'tutorial' %}" class="btn btn-primary">Start Learning</a>
+                <form method="post" action="{% url 'new_game' %}">
+                    {% csrf_token %}
+                    <input type="hidden" name="difficulty" value="easy">
+                    <button type="submit" class="btn btn-secondary">Practice Easy</button>
+                </form>
+            </div>
+        </div>
+        <div class="learn-hero-panel" aria-label="Learning progress summary">
+            <span class="learn-panel-label">Best first move</span>
+            <strong>Finish the guided tutorial</strong>
+            <p>It teaches rows, columns, boxes, and how to place your first safe number.</p>
+        </div>
+    </div>
+
+    <div class="learn-section-heading">
+        <span>Roadmap</span>
+        <h2>Your path from beginner to master</h2>
+    </div>
+
+    <div class="learn-roadmap">
+        <article class="learn-step-card is-featured">
+            <div class="learn-step-number">1</div>
+            <div class="learn-step-body">
+                <span class="learn-step-type">Guided lesson</span>
+                <h3>Sudoku Basics</h3>
+                <p>Understand the board, rows, columns, 3x3 boxes, and the no-repeat rule.</p>
+                <ul>
+                    <li>Learn the rules visually</li>
+                    <li>Try interactive examples</li>
+                    <li>Build confidence before playing</li>
+                </ul>
+                <a href="{% url 'tutorial' %}" class="btn btn-primary">Start Learning</a>
+            </div>
+        </article>
+
+        <article class="learn-step-card">
+            <div class="learn-step-number">2</div>
+            <div class="learn-step-body">
+                <span class="learn-step-type">Practice</span>
+                <h3>Beginner Practice</h3>
+                <p>Solve easy puzzles with hints and mistake checking while the rules are still fresh.</p>
+                <ul>
+                    <li>Easy difficulty</li>
+                    <li>Hints when stuck</li>
+                    <li>Good for first wins</li>
+                </ul>
+                <form method="post" action="{% url 'new_game' %}">
+                    {% csrf_token %}
+                    <input type="hidden" name="difficulty" value="easy">
+                    <button type="submit" class="btn btn-secondary">Practice Easy</button>
+                </form>
+            </div>
+        </article>
+
+        <article class="learn-step-card">
+            <div class="learn-step-number">3</div>
+            <div class="learn-step-body">
+                <span class="learn-step-type">Technique</span>
+                <h3>Basic Solving Techniques</h3>
+                <p>Learn singles, scanning, and elimination so your moves are based on logic.</p>
+                <ul>
+                    <li>Single candidate</li>
+                    <li>Hidden single</li>
+                    <li>Elimination method</li>
+                </ul>
+                <a href="{% url 'learning_lesson' 'basic-techniques' %}" class="btn btn-secondary">Learn Techniques</a>
+            </div>
+        </article>
+
+        <article class="learn-step-card">
+            <div class="learn-step-number">4</div>
+            <div class="learn-step-body">
+                <span class="learn-step-type">Training</span>
+                <h3>Intermediate Training</h3>
+                <p>Move into medium puzzles, use notes, and learn to compare related cells.</p>
+                <ul>
+                    <li>Medium boards</li>
+                    <li>Cleaner notes</li>
+                    <li>Better accuracy</li>
+                </ul>
+                <a href="{% url 'learning_lesson' 'intermediate-training' %}" class="btn btn-secondary">Open Training</a>
+            </div>
+        </article>
+
+        <article class="learn-step-card">
+            <div class="learn-step-number">5</div>
+            <div class="learn-step-body">
+                <span class="learn-step-type">Advanced</span>
+                <h3>Advanced Strategies</h3>
+                <p>Learn stronger patterns after you are comfortable with notes and basics.</p>
+                <ul>
+                    <li>Naked pairs</li>
+                    <li>Pointing pairs</li>
+                    <li>X-Wing idea</li>
+                </ul>
+                <a href="{% url 'learning_lesson' 'advanced-strategies' %}" class="btn btn-secondary">Explore Advanced</a>
+            </div>
+        </article>
+
+        <article class="learn-step-card">
+            <div class="learn-step-number">6</div>
+            <div class="learn-step-body">
+                <span class="learn-step-type">Daily habit</span>
+                <h3>Daily Challenge</h3>
+                <p>Play one puzzle each day to build consistency and keep your streak alive.</p>
+                <ul>
+                    <li>New puzzle daily</li>
+                    <li>Streak rewards</li>
+                    <li>Achievement progress</li>
+                </ul>
+                <a href="{% url 'daily_challenge' %}" class="btn btn-warning">Play Today</a>
+            </div>
+        </article>
+
+        <article class="learn-step-card">
+            <div class="learn-step-number">7</div>
+            <div class="learn-step-body">
+                <span class="learn-step-type">Challenge</span>
+                <h3>Master Mode</h3>
+                <p>Try hard and expert puzzles when you are ready for slower, deeper logic.</p>
+                <ul>
+                    <li>Hard and expert boards</li>
+                    <li>Careful logic</li>
+                    <li>Leaderboard goals</li>
+                </ul>
+                <a href="{% url 'learning_lesson' 'master-mode' %}" class="btn btn-danger">Prepare for Master Mode</a>
+            </div>
+        </article>
+    </div>
+</section>
+{% endblock %}

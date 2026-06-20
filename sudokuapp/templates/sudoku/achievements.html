@@ -1,0 +1,28 @@
+{% extends 'sudoku/base.html' %}
+{% load static %}
+
+{% block title %}Achievements - Sudoku Master{% endblock %}
+
+{% block content %}
+<div class="card achievement-header-card">
+    <h2>Achievement Path</h2>
+    <p>Earn badges at every stage: tutorial, first win, puzzle streaks, daily challenges, and expert puzzles.</p>
+</div>
+
+<div class="achievement-grid">
+    {% for achievement in achievement_definitions %}
+        <div class="achievement-card {% if achievement.slug in earned_slugs %}completed{% endif %}">
+            <span class="achievement-icon">{{ achievement.icon }}</span>
+            <div>
+                <strong>{{ achievement.title }}</strong>
+                <p>{{ achievement.description }}</p>
+                {% if achievement.slug in earned_slugs %}
+                    <span class="milestone-badge">Unlocked</span>
+                {% else %}
+                    <span class="milestone-badge pending">Locked</span>
+                {% endif %}
+            </div>
+        </div>
+    {% endfor %}
+</div>
+{% endblock %}

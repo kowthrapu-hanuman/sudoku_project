@@ -1,0 +1,202 @@
+/* ===== DARK MODE ===== */
+[data-theme="dark"] {
+    --bg: #0f172a;
+    --bg-card: #1e293b;
+    --bg-glass: rgba(30, 41, 59, 0.85);
+    --bg-glass-border: rgba(71, 85, 105, 0.5);
+    --text-primary: #f1f5f9;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+    --border: rgba(71, 85, 105, 0.4);
+    --primary-light: #818cf8;
+}
+
+[data-theme="dark"] body {
+    background-image: 
+        radial-gradient(circle at 15% 50%, rgba(99, 102, 241, 0.25), transparent 50%),
+        radial-gradient(circle at 85% 30%, rgba(139, 92, 246, 0.25), transparent 50%),
+        radial-gradient(circle at 50% 80%, rgba(6, 182, 212, 0.2), transparent 50%);
+    background-size: 200% 200%;
+    animation: backgroundShift 15s ease infinite;
+}
+
+[data-theme="dark"] .sudoku-cell {
+    background: #1e293b;
+    color: #e2e8f0;
+    border-color: rgba(71, 85, 105, 0.4);
+}
+
+[data-theme="dark"] .sudoku-cell:hover:not(.prefilled) { background: #263352; }
+
+[data-theme="dark"] .sudoku-cell.prefilled {
+    color: #818cf8;
+    background: linear-gradient(180deg, #1e2a4a 0%, #172144 100%);
+}
+
+[data-theme="dark"] .sudoku-cell.selected {
+    background: linear-gradient(135deg, #1d3664 0%, #1e3a8a 100%) !important;
+    box-shadow: inset 0 0 0 2.5px #818cf8;
+}
+
+[data-theme="dark"] .sudoku-cell.highlight { background: #1a253a !important; }
+
+[data-theme="dark"] .sudoku-cell.same-number-highlight {
+    background: #315ebf !important;
+    color: #f8fafc;
+    box-shadow: inset 0 0 0 2px #93c5fd;
+}
+
+[data-theme="dark"] .sudoku-cell.error {
+    background: linear-gradient(135deg, #4c1d1d 0%, #3b1010 100%) !important;
+    color: #fca5a5;
+}
+
+[data-theme="dark"] .sudoku-cell.hint {
+    background: linear-gradient(135deg, #14532d 0%, #0f3d22 100%) !important;
+    color: #86efac;
+}
+
+[data-theme="dark"] .sudoku-board {
+    border-color: rgba(203, 213, 225, 0.25);
+    background: linear-gradient(180deg, #1a2340 0%, #1e293b 100%);
+}
+
+[data-theme="dark"] .card {
+    background: var(--bg-glass);
+    border-color: var(--bg-glass-border);
+}
+
+[data-theme="dark"] .num-btn {
+    background: #1e293b;
+    border-color: rgba(99, 102, 241, 0.3);
+    color: #818cf8;
+}
+
+[data-theme="dark"] .num-btn:hover {
+    background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+    color: white;
+}
+
+[data-theme="dark"] .game-header { background: var(--bg-glass); }
+[data-theme="dark"] .game-info > span { background: #1e293b; }
+[data-theme="dark"] .number-pad { background: var(--bg-glass); }
+
+[data-theme="dark"] .modal-content {
+    background: #1e293b;
+    border-color: rgba(99, 102, 241, 0.2);
+}
+
+[data-theme="dark"] .modal-content h2 { color: #818cf8; }
+[data-theme="dark"] .modal-content p { color: #94a3b8; }
+
+[data-theme="dark"] input,
+[data-theme="dark"] select,
+[data-theme="dark"] textarea {
+    background: #0f172a;
+    color: #f1f5f9;
+    border-color: rgba(71, 85, 105, 0.5);
+}
+
+[data-theme="dark"] input:focus,
+[data-theme="dark"] select:focus {
+    background: #1e293b;
+    border-color: #6366f1;
+}
+
+[data-theme="dark"] .stat-box {
+    background: #1e293b;
+    border-color: rgba(71, 85, 105, 0.4);
+}
+
+[data-theme="dark"] .stat-value { color: #818cf8; }
+
+[data-theme="dark"] .leaderboard-table th { background: #0f172a; }
+[data-theme="dark"] .leaderboard-table tr:hover td { background: #1a253a; }
+
+[data-theme="dark"] .features li,
+[data-theme="dark"] .achievement-card,
+[data-theme="dark"] .game-item { background: #1e293b; border-color: rgba(71, 85, 105, 0.4); }
+
+[data-theme="dark"] .learning-card {
+    background: linear-gradient(145deg, rgba(30, 41, 59, 0.9) 0%, rgba(15, 23, 42, 0.8) 100%);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+}
+
+[data-theme="dark"] .learning-card:nth-child(5n+1) {
+    background: linear-gradient(145deg, rgba(30, 58, 138, 0.4) 0%, rgba(15, 23, 42, 0.8) 100%);
+    border-color: rgba(59, 130, 246, 0.3);
+}
+[data-theme="dark"] .learning-card:nth-child(5n+2) {
+    background: linear-gradient(145deg, rgba(6, 78, 59, 0.4) 0%, rgba(15, 23, 42, 0.8) 100%);
+    border-color: rgba(16, 185, 129, 0.3);
+}
+[data-theme="dark"] .learning-card:nth-child(5n+3) {
+    background: linear-gradient(145deg, rgba(120, 53, 15, 0.4) 0%, rgba(15, 23, 42, 0.8) 100%);
+    border-color: rgba(245, 158, 11, 0.3);
+}
+[data-theme="dark"] .learning-card:nth-child(5n+4) {
+    background: linear-gradient(145deg, rgba(88, 28, 135, 0.4) 0%, rgba(15, 23, 42, 0.8) 100%);
+    border-color: rgba(139, 92, 246, 0.3);
+}
+[data-theme="dark"] .learning-card:nth-child(5n+5) {
+    background: linear-gradient(145deg, rgba(131, 24, 67, 0.4) 0%, rgba(15, 23, 42, 0.8) 100%);
+    border-color: rgba(236, 72, 153, 0.3);
+}
+
+[data-theme="dark"] .learning-card:hover {
+    border-color: #818cf8;
+    box-shadow: 0 15px 40px rgba(129, 140, 248, 0.15);
+}
+
+[data-theme="dark"] .achievement-card {
+    background: linear-gradient(145deg, #1e293b 0%, #0f172a 100%);
+    border-color: rgba(71, 85, 105, 0.4);
+}
+
+[data-theme="dark"] .achievement-card.completed {
+    background: linear-gradient(135deg, rgba(6, 78, 59, 0.6) 0%, rgba(2, 44, 34, 0.8) 100%);
+    border-color: rgba(16, 185, 129, 0.4);
+}
+[data-theme="dark"] .achievement-card.completed:hover {
+    background: linear-gradient(135deg, rgba(6, 78, 59, 0.8) 0%, rgba(2, 44, 34, 0.9) 100%);
+}
+
+[data-theme="dark"] .highlight-row { background: #2d2a14 !important; }
+
+[data-theme="dark"] .progress-track { background: #1e293b; }
+
+[data-theme="dark"] .auth-card { background: #1e293b; border-color: rgba(99, 102, 241, 0.2); }
+[data-theme="dark"] .auth-card h1 { color: #818cf8; }
+[data-theme="dark"] .auth-card label { color: #94a3b8; }
+[data-theme="dark"] .auth-card input { background: #0f172a; color: #f1f5f9; }
+
+[data-theme="dark"] .difficulty-label {
+    background: #1e293b;
+    border-color: rgba(71, 85, 105, 0.4);
+    color: #e2e8f0;
+}
+
+[data-theme="dark"] .difficulty-button input:checked + .difficulty-label {
+    background: linear-gradient(135deg, #1e1b4b 0%, #1e3a8a 100%);
+    border-color: #6366f1;
+    color: #a5b4fc;
+}
+
+[data-theme="dark"] .footer {
+    border-color: rgba(71, 85, 105, 0.4);
+    color: #64748b;
+}
+
+[data-theme="dark"] .filter-btn {
+    background: #1e293b;
+    border-color: rgba(71, 85, 105, 0.4);
+    color: #94a3b8;
+}
+
+[data-theme="dark"] .share-link { background: #0f172a; border-color: rgba(99, 102, 241, 0.2); }
+[data-theme="dark"] .challenge-card { background: linear-gradient(180deg, #1e293b 0%, #1a1f35 100%); }
+
+/* Prefers reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+}

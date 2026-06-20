@@ -1,0 +1,30 @@
+{% extends 'sudoku/base.html' %}
+
+{% block title %}Login - Sudoku Master{% endblock %}
+
+{% block content %}
+<div class="card auth-card">
+    <div class="auth-card-header">
+        <span class="auth-card-badge">Welcome Back</span>
+        <h1>Login</h1>
+        <p class="auth-card-subtitle">Sign in to access your Sudoku games, stats, and custom avatar.</p>
+    </div>
+    <form method="post">
+        {% csrf_token %}
+        {% if form.errors %}
+            <div class="alert alert-error">Invalid username or password.</div>
+        {% endif %}
+        <div class="form-group">
+            <label for="{{ form.username.id_for_label }}">Username</label>
+            {{ form.username }}
+        </div>
+        <div class="form-group">
+            <label for="{{ form.password.id_for_label }}">Password</label>
+            {{ form.password }}
+        </div>
+        <button type="submit" class="btn btn-primary">Login</button>
+    </form>
+    <p class="auth-card-link">Forgot your password? <a href="{% url 'password_reset' %}">Reset it here</a></p>
+    <p>Don't have an account? <a href="{% url 'register' %}">Register here</a></p>
+</div>
+{% endblock %}

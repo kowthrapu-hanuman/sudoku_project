@@ -1,0 +1,54 @@
+{% extends 'sudoku/base.html' %}
+{% load static %}
+
+{% block title %}Leaderboard - Sudoku Master{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>🏆 Leaderboard</h1>
+
+    <div class="leaderboard-filters">
+        <a href="{% url 'leaderboard' %}" class="filter-btn {% if not selected_difficulty %}active{% endif %}">All</a>
+        {% for diff in difficulties %}
+            <a href="?difficulty={{ diff }}" class="filter-btn {% if selected_difficulty == diff %}active{% endif %}">
+                {{ diff|capfirst }}
+            </a>
+        {% endfor %}
+    </div>
+
+    <table class="leaderboard-table" id="leaderboardTable">
+        <thead>
+            <tr>
+                <th>Rank</th>
+                <th>Player</th>
+                <th>Difficulty</th>
+                <th>Time</th>
+                <th>Hints</th>
+                <th>Score</th>
+                <th>Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for entry in entries %}
+            <tr {% if user.is_authenticated and entry.user == user %}class="highlight-row"{% endif %}>
+                <td>{{ forloop.counter }}</td>
+                <td>{{ entry.user.username }}</td>
+                <td><span class="difficulty-badge difficulty-{{ entry.difficulty }}">{{ entry.get_difficulty_display }}</span></td>
+                <td>{{ entry.time_taken }}s</td>
+                <td>{{ entry.hints_used }}</td>
+                <td>{{ entry.score }}</td>
+                <td>{{ entry.created_at|date:"M d, Y" }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="7" class="text-center">No entries yet. Be the first to complete a puzzle!</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'sudoku/js/leaderboard.js' %}"></script>
+{% endblock %}

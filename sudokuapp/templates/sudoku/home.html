@@ -1,0 +1,138 @@
+{% extends 'sudoku/base.html' %}
+{% load static %}
+
+{% block title %}Home - Sudoku Master{% endblock %}
+
+{% block content %}
+<div class="home-wrapper">
+    {% if user.is_authenticated %}
+    <div class="home-grid">
+        <div class="home-left">
+            <div class="home-hero">
+                <span class="home-hero-badge">🎮 Sudoku Master</span>
+                <h1>Welcome back, {{ user.username }}!</h1>
+                <p>Ready to challenge yourself with a new puzzle?</p>
+            </div>
+
+            <div class="mode-card">
+                <h3>Start New Game</h3>
+                <form method="post" action="{% url 'new_game' %}" id="new-game-form">
+                    {% csrf_token %}
+                    <div class="difficulty-grid">
+                        <label class="diff-option">
+                            <input type="radio" name="difficulty" value="easy" checked>
+                            <div class="diff-box diff-easy">
+                                <div class="diff-emoji">🟢</div>
+                                <div>Easy</div>
+                            </div>
+                        </label>
+                        <label class="diff-option">
+                            <input type="radio" name="difficulty" value="medium">
+                            <div class="diff-box diff-medium">
+                                <div class="diff-emoji">🟡</div>
+                                <div>Medium</div>
+                            </div>
+                        </label>
+                        <label class="diff-option">
+                            <input type="radio" name="difficulty" value="hard">
+                            <div class="diff-box diff-hard">
+                                <div class="diff-emoji">🔴</div>
+                                <div>Hard</div>
+                            </div>
+                        </label>
+                        <label class="diff-option">
+                            <input type="radio" name="difficulty" value="expert">
+                            <div class="diff-box diff-expert">
+                                <div class="diff-emoji">🟣</div>
+                                <div>Expert</div>
+                            </div>
+                        </label>
+                    </div>
+                    <button type="submit" form="new-game-form" class="btn-primary-large">Start Playing</button>
+                </form>
+            </div>
+
+            <div class="mode-card">
+                <h3>Stats</h3>
+                <div class="mini-stats-grid">
+                    <div class="mini-stat-card">
+                        <div class="mini-stat-icon">🌐</div>
+                        <div>
+                            <div class="mini-stat-label">Rank</div>
+                            <div class="mini-stat-value">#--</div>
+                        </div>
+                    </div>
+                    <div class="mini-stat-card">
+                        <div class="mini-stat-icon">⭐</div>
+                        <div>
+                            <div class="mini-stat-label">XP</div>
+                            <div class="mini-stat-value">{{ profile.xp }}</div>
+                        </div>
+                    </div>
+                    <div class="mini-stat-card">
+                        <div class="mini-stat-icon">🎯</div>
+                        <div>
+                            <div class="mini-stat-label">Wins</div>
+                            <div class="mini-stat-value">{{ profile.games_won }}</div>
+                        </div>
+                    </div>
+                    <div class="mini-stat-card">
+                        <div class="mini-stat-icon">🔥</div>
+                        <div>
+                            <div class="mini-stat-label">Streak</div>
+                            <div class="mini-stat-value">{{ profile.daily_login_streak }}</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {% if active_games %}
+            <div class="mode-card">
+                <h3>Continue Playing</h3>
+                <div class="active-games-list">
+                    {% for game in active_games %}
+                    <div class="active-game-item">
+                        <div class="active-game-info">
+                            <span class="active-game-diff">{{ game.get_difficulty_display }}</span>
+                            <span class="active-game-time">Modified {{ game.created_at|timesince }} ago</span>
+                        </div>
+                        <div class="active-game-actions">
+                            <a href="{% url 'game' game.id %}" class="btn-small btn-primary">Resume</a>
+                            <form action="{% url 'delete_game' game.id %}" method="post" class="delete-game-form" onsubmit="window.confirmFormSubmit(event, 'Delete this game?')">
+                                {% csrf_token %}
+                                <button type="submit" class="btn-small btn-danger">🗑️</button>
+                            </form>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endif %}
+        </div>
+
+        <div class="home-right">
+            <div class="profile-card">
+                <div class="profile-avatar">
+                    <img src="{{ user.profile.avatar_url }}" alt="Profile">
+                </div>
+                <h4>{{ user.username }}</h4>
+                <div class="level-badge">Level {{ profile.level }}</div>
+            </div>
+
+            <a href="{% url 'learning_path' %}" class="btn-secondary btn-full">Open Learning Path →</a>
+        </div>
+    </div>
+
+    {% else %}
+    <div class="hero-card">
+        <div class="hero-emoji">🧩</div>
+        <h1>Sudoku Master</h1>
+        <p>Sharpen your mind with challenging puzzles, track your progress, and climb the leaderboards!</p>
+        <div class="hero-buttons">
+            <a href="{% url 'login' %}" class="btn-secondary btn-large">Log In</a>
+            <a href="{% url 'register' %}" class="btn-primary btn-large">Register</a>
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

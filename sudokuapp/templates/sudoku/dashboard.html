@@ -1,0 +1,124 @@
+{% extends 'sudoku/base.html' %}
+{% load static %}
+
+{% block title %}Dashboard - Sudoku Master{% endblock %}
+
+{% block content %}
+<div class="dashboard-layout">
+    <aside class="dashboard-sidebar card">
+        <div class="sidebar-brand">
+            <span class="sidebar-icon">🧩</span>
+            <div>
+                <h2>CubeMaster</h2>
+                <p>Academy</p>
+            </div>
+        </div>
+
+        <div class="sidebar-user">
+            <div class="avatar-stack">
+                <img src="{{ user.profile.avatar_url }}" alt="Avatar">
+            </div>
+            <div class="sidebar-user-info">
+                <h3>{{ user.username }}</h3>
+                <p>Level {{ profile.level }} Cuber</p>
+            </div>
+        </div>
+
+        <nav class="sidebar-menu">
+            <a href="{% url 'dashboard' %}" class="active">Dashboard</a>
+            <a href="{% url 'statistics' %}">Statistics</a>
+            <a href="{% url 'achievements' %}">Certificates</a>
+            <a href="{% url 'leaderboard' %}">Leaderboard</a>
+            <a href="{% url 'home' %}">Practice</a>
+        </nav>
+    </aside>
+
+    <div class="dashboard-main">
+        <div class="dashboard-hero card">
+            <div class="dashboard-welcome">
+                <span class="hero-badge">CubeMaster Dashboard</span>
+                <h1>Welcome back, {{ user.username }}</h1>
+                <p>Continue your Rubik's Cube journey. Practice, pass exams, earn certificates, and climb the leaderboard.</p>
+                <div class="dashboard-actions">
+                    <a href="{% url 'learning_path' %}" class="btn btn-primary">Continue Learning</a>
+                    <form method="post" action="{% url 'new_game' %}" class="inline-form">
+                        {% csrf_token %}
+                        <input type="hidden" name="difficulty" value="easy">
+                        <button type="submit" class="btn btn-secondary">Practice Now</button>
+                    </form>
+                </div>
+            </div>
+            <div class="dashboard-level-card">
+                <div class="level-icon">🏆</div>
+                <h2>Level {{ profile.level }}</h2>
+                <p>Current Academy Level</p>
+            </div>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-box">
+                <h3>Global Rank</h3>
+                <p class="stat-value">{{ global_rank }}</p>
+                <p class="stat-desc">Current position among all players</p>
+            </div>
+            <div class="stat-box">
+                <h3>Total Score</h3>
+                <p class="stat-value">{{ total_score }}</p>
+                <p class="stat-desc">Points earned from games and progress</p>
+            </div>
+            <div class="stat-box">
+                <h3>Lessons Completed</h3>
+                <p class="stat-value">{{ profile.games_won }}</p>
+                <p class="stat-desc">Solved lessons and practice puzzles</p>
+            </div>
+            <div class="stat-box">
+                <h3>Progress</h3>
+                <p class="stat-value">{{ progress_percent }}%</p>
+                <p class="stat-desc">Toward your next level</p>
+            </div>
+        </div>
+
+        <div class="dashboard-widgets">
+            <div class="card milestone-card-wrap">
+                <h2>Milestones</h2>
+                <div class="milestones-grid">
+                    {% for milestone in milestones %}
+                        <div class="milestone-card {% if milestone.complete %}completed{% endif %}">
+                            <div class="milestone-header">
+                                <span>{{ milestone.title }}</span>
+                                {% if milestone.complete %}
+                                    <span class="milestone-badge">Completed</span>
+                                {% else %}
+                                    <span class="milestone-badge pending">In Progress</span>
+                                {% endif %}
+                            </div>
+                            <p>{{ milestone.description }}</p>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="card achievement-panel">
+                <h2>Achievements</h2>
+                {% if achievements %}
+                    <div class="achievement-grid">
+                        {% for achievement in achievements %}
+                            <div class="achievement-card completed">
+                                <span class="achievement-icon">{{ achievement.icon }}</span>
+                                <div>
+                                    <h3>{{ achievement.title }}</h3>
+                                    <p>{{ achievement.description }}</p>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="learning-card">
+                        <p>No achievements yet. Complete puzzles and lessons to earn badges.</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
